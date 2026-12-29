@@ -1,0 +1,104 @@
+[gd_scene load_steps=9 format=3]
+
+[ext_resource type="Script" path="res://scripts/cutscene.gd" id="script"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/level_1.png" id="bg"]
+[ext_resource type="FontFile" path="res://assets/fonts/Cardo-Bold.ttf" id="font"]
+[ext_resource type="PackedScene" path="res://scenes/npc_green.tscn" id="gorm"]
+[ext_resource type="PackedScene" path="res://scenes/npc_blue.tscn" id="healer"]
+[ext_resource type="PackedScene" path="res://scenes/actor_arguz.tscn" id="arguz"]
+[ext_resource type="PackedScene" path="res://scenes/dialogue_box.tscn" id="dialogue"]
+[ext_resource type="Script" path="res://scripts/sfx.gd" id="sfx_script"]
+
+
+[node name="Cutscene" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 1152.0
+offset_bottom = 648.0
+script = ExtResource("script")
+
+[node name="Background" type="TextureRect" parent="."]
+layout_mode = 0
+offset_right = 1152.0
+offset_bottom = 648.0
+mouse_filter = 2
+texture = ExtResource("bg")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="Shade" type="ColorRect" parent="."]
+layout_mode = 0
+offset_right = 1152.0
+offset_bottom = 648.0
+mouse_filter = 2
+color = Color(0, 0, 0, 0.25)
+
+[node name="Gorm" parent="." instance=ExtResource("gorm")]
+z_index = 0
+position = Vector2(230, 456)
+scale = Vector2(1.5, 1.5)
+
+[node name="Arguz" parent="." instance=ExtResource("arguz")]
+position = Vector2(576, 456)
+scale = Vector2(1.5, 1.5)
+
+[node name="Healer" parent="." instance=ExtResource("healer")]
+z_index = 0
+position = Vector2(930, 456)
+scale = Vector2(1.5, 1.5)
+
+[node name="Dialogue" parent="." instance=ExtResource("dialogue")]
+
+[node name="EndCard" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 1152.0
+offset_bottom = 648.0
+mouse_filter = 2
+
+[node name="Dim" type="ColorRect" parent="EndCard"]
+layout_mode = 0
+offset_right = 1152.0
+offset_bottom = 648.0
+mouse_filter = 2
+color = Color(0, 0, 0, 0.72)
+
+[node name="Title" type="Label" parent="EndCard"]
+layout_mode = 0
+offset_top = 160.0
+offset_right = 1152.0
+offset_bottom = 300.0
+theme_override_colors/font_color = Color(1, 0.92, 0.5, 1)
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 110
+text = "THE END"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Summary" type="Label" parent="EndCard"]
+layout_mode = 0
+offset_top = 320.0
+offset_right = 1152.0
+offset_bottom = 410.0
+theme_override_font_sizes/font_size = 30
+text = "Coins collected: 0"
+horizontal_alignment = 1
+
+[node name="Hint" type="Label" parent="EndCard"]
+layout_mode = 0
+offset_top = 450.0
+offset_right = 1152.0
+offset_bottom = 490.0
+theme_override_colors/font_color = Color(1, 1, 1, 0.6)
+theme_override_font_sizes/font_size = 22
+text = "Press Enter to return to the menu"
+horizontal_alignment = 1
+
+[node name="Fade" type="ColorRect" parent="."]
+layout_mode = 0
+offset_right = 1152.0
+offset_bottom = 648.0
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[node name="Sfx" type="Node" parent="."]
+script = ExtResource("sfx_script")

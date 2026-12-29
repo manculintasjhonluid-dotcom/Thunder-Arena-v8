@@ -1,0 +1,132 @@
+[gd_scene load_steps=19 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/processed/arguz_idle.png" id="tex"]
+
+[sub_resource type="AtlasTexture" id="a_0"]
+atlas = ExtResource("tex")
+region = Rect2(0, 0, 400, 440)
+
+[sub_resource type="AtlasTexture" id="a_1"]
+atlas = ExtResource("tex")
+region = Rect2(400, 0, 400, 440)
+
+[sub_resource type="AtlasTexture" id="a_2"]
+atlas = ExtResource("tex")
+region = Rect2(800, 0, 400, 440)
+
+[sub_resource type="AtlasTexture" id="a_3"]
+atlas = ExtResource("tex")
+region = Rect2(1200, 0, 400, 440)
+
+[sub_resource type="AtlasTexture" id="a_4"]
+atlas = ExtResource("tex")
+region = Rect2(1600, 0, 400, 440)
+
+[sub_resource type="AtlasTexture" id="a_5"]
+atlas = ExtResource("tex")
+region = Rect2(0, 440, 400, 440)
+
+[sub_resource type="AtlasTexture" id="a_6"]
+atlas = ExtResource("tex")
+region = Rect2(400, 440, 400, 440)
+
+[sub_resource type="AtlasTexture" id="a_7"]
+atlas = ExtResource("tex")
+region = Rect2(800, 440, 400, 440)
+
+[sub_resource type="AtlasTexture" id="a_8"]
+atlas = ExtResource("tex")
+region = Rect2(1200, 440, 400, 440)
+
+[sub_resource type="AtlasTexture" id="a_9"]
+atlas = ExtResource("tex")
+region = Rect2(1600, 440, 400, 440)
+
+[sub_resource type="AtlasTexture" id="a_10"]
+atlas = ExtResource("tex")
+region = Rect2(0, 880, 400, 440)
+
+[sub_resource type="AtlasTexture" id="a_11"]
+atlas = ExtResource("tex")
+region = Rect2(400, 880, 400, 440)
+
+[sub_resource type="AtlasTexture" id="a_12"]
+atlas = ExtResource("tex")
+region = Rect2(800, 880, 400, 440)
+
+[sub_resource type="AtlasTexture" id="a_13"]
+atlas = ExtResource("tex")
+region = Rect2(1200, 880, 400, 440)
+
+[sub_resource type="AtlasTexture" id="a_14"]
+atlas = ExtResource("tex")
+region = Rect2(1600, 880, 400, 440)
+
+[sub_resource type="AtlasTexture" id="a_15"]
+atlas = ExtResource("tex")
+region = Rect2(0, 1320, 400, 440)
+
+[sub_resource type="SpriteFrames" id="frames_actor"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("a_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("a_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("a_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("a_3")
+}, {
+"duration": 1.0,
+"texture": SubResource("a_4")
+}, {
+"duration": 1.0,
+"texture": SubResource("a_5")
+}, {
+"duration": 1.0,
+"texture": SubResource("a_6")
+}, {
+"duration": 1.0,
+"texture": SubResource("a_7")
+}, {
+"duration": 1.0,
+"texture": SubResource("a_8")
+}, {
+"duration": 1.0,
+"texture": SubResource("a_9")
+}, {
+"duration": 1.0,
+"texture": SubResource("a_10")
+}, {
+"duration": 1.0,
+"texture": SubResource("a_11")
+}, {
+"duration": 1.0,
+"texture": SubResource("a_12")
+}, {
+"duration": 1.0,
+"texture": SubResource("a_13")
+}, {
+"duration": 1.0,
+"texture": SubResource("a_14")
+}, {
+"duration": 1.0,
+"texture": SubResource("a_15")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 10.0
+}]
+
+[node name="ActorArguz" type="Node2D"]
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+scale = Vector2(0.8, 0.8)
+sprite_frames = SubResource("frames_actor")
+animation = &"idle"
+autoplay = "idle"
+offset = Vector2(0, -170)

@@ -1,0 +1,306 @@
+[gd_scene format=3 uid="uid://c0ye7to0glk5j"]
+
+[ext_resource type="Script" uid="uid://cggkip4i5wmoe" path="res://scripts/camera_shake.gd" id="cam_script"]
+[ext_resource type="PackedScene" path="res://scenes/coin.tscn" id="coin"]
+[ext_resource type="PackedScene" path="res://scenes/dialogue_box.tscn" id="dialogue"]
+[ext_resource type="Script" uid="uid://d2b8hkokrfxti" path="res://scripts/flicker.gd" id="flicker"]
+[ext_resource type="FontFile" uid="uid://djmvvgfggngd0" path="res://assets/fonts/Cardo-Bold.ttf" id="font_title"]
+[ext_resource type="PackedScene" path="res://scenes/npc_blue.tscn" id="npc_blue"]
+[ext_resource type="PackedScene" path="res://scenes/npc_green.tscn" id="npc_green"]
+[ext_resource type="PackedScene" path="res://scenes/pause_menu.tscn" id="pause"]
+[ext_resource type="PackedScene" path="res://scenes/player.tscn" id="player"]
+[ext_resource type="Script" uid="uid://x86by372lga0" path="res://scripts/arena.gd" id="script"]
+[ext_resource type="Script" uid="uid://c0qjpe6gent0t" path="res://scripts/sfx.gd" id="sfx_script"]
+[ext_resource type="PackedScene" path="res://scenes/shop.tscn" id="shop"]
+[ext_resource type="PackedScene" path="res://scenes/villain.tscn" id="villain"]
+[ext_resource type="PackedScene" path="res://scenes/villain_boss.tscn" id="v_boss"]
+[ext_resource type="PackedScene" path="res://scenes/villain_brute.tscn" id="v_brute"]
+[ext_resource type="PackedScene" path="res://scenes/villain_fast.tscn" id="v_fast"]
+[ext_resource type="PackedScene" path="res://scenes/villain_storm.tscn" id="v_storm"]
+[ext_resource type="PackedScene" path="res://scenes/villain_titan.tscn" id="v_titan"]
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_6joey"]
+load_path = "res://.godot/imported/level_1.png-d67024f4906a1e865f06cd4ac717b24d.ctex"
+
+[sub_resource type="CanvasItemMaterial" id="mat_add"]
+blend_mode = 1
+
+[sub_resource type="Gradient" id="grad_glow"]
+offsets = PackedFloat32Array(0, 0.35, 1)
+colors = PackedColorArray(1, 1, 1, 0.55, 1, 1, 1, 0.18, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="tex_glow"]
+gradient = SubResource("grad_glow")
+width = 256
+height = 256
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[sub_resource type="RectangleShape2D" id="shape_floor"]
+size = Vector2(1152, 96)
+
+[sub_resource type="RectangleShape2D" id="shape_wall"]
+size = Vector2(40, 900)
+
+[node name="Arena" type="Node2D" unique_id=256087598]
+script = ExtResource("script")
+scene_normal = ExtResource("villain")
+scene_fast = ExtResource("v_fast")
+scene_brute = ExtResource("v_brute")
+scene_boss = ExtResource("v_boss")
+scene_storm = ExtResource("v_storm")
+scene_titan = ExtResource("v_titan")
+coin_scene = ExtResource("coin")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1351141605]
+position = Vector2(576, 324)
+script = ExtResource("cam_script")
+
+[node name="BackgroundArt" type="Sprite2D" parent="." unique_id=1607985676]
+z_index = -10
+texture = SubResource("CompressedTexture2D_6joey")
+centered = false
+
+[node name="LanternGlow1" type="Sprite2D" parent="." unique_id=789755444]
+z_index = -9
+material = SubResource("mat_add")
+position = Vector2(535, 250)
+scale = Vector2(2.6, 2.6)
+texture = SubResource("tex_glow")
+script = ExtResource("flicker")
+base_alpha = 0.75
+
+[node name="LanternGlow2" type="Sprite2D" parent="." unique_id=328101033]
+z_index = -9
+material = SubResource("mat_add")
+position = Vector2(899, 238)
+scale = Vector2(2.4, 2.4)
+texture = SubResource("tex_glow")
+script = ExtResource("flicker")
+base_alpha = 0.7
+
+[node name="FloorGlow" type="Sprite2D" parent="." unique_id=1041353215]
+z_index = -9
+material = SubResource("mat_add")
+position = Vector2(620, 575)
+scale = Vector2(3.4, 0.55)
+texture = SubResource("tex_glow")
+script = ExtResource("flicker")
+base_alpha = 0.5
+
+[node name="Floor" type="StaticBody2D" parent="." unique_id=967662840]
+position = Vector2(576, 600)
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Floor" unique_id=1981536554]
+shape = SubResource("shape_floor")
+
+[node name="LeftWall" type="StaticBody2D" parent="." unique_id=941091102]
+position = Vector2(-20, 324)
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="LeftWall" unique_id=1455152987]
+shape = SubResource("shape_wall")
+
+[node name="RightWall" type="StaticBody2D" parent="." unique_id=160595889]
+position = Vector2(1172, 324)
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RightWall" unique_id=1464342492]
+shape = SubResource("shape_wall")
+
+[node name="SpawnLeft" type="Marker2D" parent="." unique_id=1909977178]
+position = Vector2(150, 540)
+
+[node name="SpawnRight" type="Marker2D" parent="." unique_id=929447369]
+position = Vector2(1002, 540)
+
+[node name="NpcCheer" parent="." unique_id=1297807823 instance=ExtResource("npc_green")]
+position = Vector2(150, 560)
+
+[node name="NpcHealer" parent="." unique_id=1583423188 instance=ExtResource("npc_blue")]
+position = Vector2(1000, 560)
+
+[node name="Player" parent="." unique_id=205659539 instance=ExtResource("player")]
+position = Vector2(576, 540)
+
+[node name="HUD" type="CanvasLayer" parent="." unique_id=1183962237]
+
+[node name="PlayerBar" type="ProgressBar" parent="HUD" unique_id=128005200]
+offset_left = 20.0
+offset_top = 20.0
+offset_right = 320.0
+offset_bottom = 46.0
+value = 100.0
+show_percentage = false
+
+[node name="PlayerLabel" type="Label" parent="HUD" unique_id=1502575555]
+offset_left = 20.0
+offset_top = 48.0
+offset_right = 320.0
+offset_bottom = 74.0
+text = "Arguz"
+
+[node name="WaveLabel" type="Label" parent="HUD" unique_id=427642550]
+offset_left = 376.0
+offset_top = 16.0
+offset_right = 776.0
+offset_bottom = 56.0
+theme_override_font_sizes/font_size = 28
+text = "Level 1 - Wave 1/3"
+horizontal_alignment = 1
+
+[node name="EnemyLabel" type="Label" parent="HUD" unique_id=1606697287]
+offset_left = 832.0
+offset_top = 20.0
+offset_right = 1132.0
+offset_bottom = 50.0
+theme_override_font_sizes/font_size = 22
+text = "Enemies left: 0"
+horizontal_alignment = 2
+
+[node name="MessageLabel" type="Label" parent="HUD" unique_id=1499857135]
+offset_left = 176.0
+offset_top = 170.0
+offset_right = 976.0
+offset_bottom = 350.0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 52
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="HintLabel" type="Label" parent="HUD" unique_id=797964221]
+offset_left = 20.0
+offset_top = 618.0
+offset_right = 1132.0
+offset_bottom = 644.0
+theme_override_colors/font_color = Color(1, 1, 1, 0.6)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 4
+text = "A / D: move    Shift: run    Space: jump    J: quick swing    K: heavy slam    L: dash    Esc: pause"
+
+[node name="Dialogue" parent="HUD" unique_id=220890187 instance=ExtResource("dialogue")]
+
+[node name="CoinLabel" type="Label" parent="HUD" unique_id=1086486463]
+offset_left = 832.0
+offset_top = 50.0
+offset_right = 1132.0
+offset_bottom = 80.0
+theme_override_colors/font_color = Color(1, 0.85, 0.25, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 22
+text = "Coins: 0"
+horizontal_alignment = 2
+
+[node name="DashBar" type="ProgressBar" parent="HUD" unique_id=282988780]
+offset_left = 20.0
+offset_top = 78.0
+offset_right = 200.0
+offset_bottom = 90.0
+value = 100.0
+show_percentage = false
+
+[node name="DashLabel" type="Label" parent="HUD" unique_id=1299229265]
+offset_left = 208.0
+offset_top = 72.0
+offset_right = 330.0
+offset_bottom = 98.0
+theme_override_font_sizes/font_size = 16
+text = "Dash (L)"
+
+[node name="LevelNameLabel" type="Label" parent="HUD" unique_id=842181356]
+offset_left = 376.0
+offset_top = 52.0
+offset_right = 776.0
+offset_bottom = 78.0
+theme_override_colors/font_color = Color(1, 1, 1, 0.65)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 18
+text = "The Lantern Market"
+horizontal_alignment = 1
+
+[node name="LevelTitle" type="Label" parent="HUD" unique_id=1488105956]
+offset_left = 76.0
+offset_top = 100.0
+offset_right = 1076.0
+offset_bottom = 180.0
+theme_override_colors/font_color = Color(1, 0.92, 0.55, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 10
+theme_override_fonts/font = ExtResource("font_title")
+theme_override_font_sizes/font_size = 64
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="LevelSubtitle" type="Label" parent="HUD" unique_id=378942640]
+offset_left = 76.0
+offset_top = 178.0
+offset_right = 1076.0
+offset_bottom = 214.0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 26
+horizontal_alignment = 1
+
+[node name="BarTop" type="ColorRect" parent="HUD" unique_id=1585211252]
+offset_top = -80.0
+offset_right = 1152.0
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[node name="BarBottom" type="ColorRect" parent="HUD" unique_id=501413318]
+offset_top = 648.0
+offset_right = 1152.0
+offset_bottom = 726.0
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[node name="BossName" type="Label" parent="HUD" unique_id=246275627]
+modulate = Color(1, 1, 1, 0)
+offset_left = 76.0
+offset_top = 200.0
+offset_right = 1076.0
+offset_bottom = 290.0
+theme_override_colors/font_color = Color(1, 0.22, 0.2, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 12
+theme_override_fonts/font = ExtResource("font_title")
+theme_override_font_sizes/font_size = 84
+text = "THE CRIMSON DREAD"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="BossSubtitle" type="Label" parent="HUD" unique_id=955098833]
+modulate = Color(1, 1, 1, 0)
+offset_left = 76.0
+offset_top = 292.0
+offset_right = 1076.0
+offset_bottom = 332.0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 30
+text = "Master of the Fallen Star"
+horizontal_alignment = 1
+
+[node name="Flash" type="ColorRect" parent="HUD" unique_id=285225135]
+offset_right = 1152.0
+offset_bottom = 648.0
+mouse_filter = 2
+color = Color(1, 1, 1, 0)
+
+[node name="Fade" type="ColorRect" parent="HUD" unique_id=1357734409]
+offset_right = 1152.0
+offset_bottom = 648.0
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[node name="Sfx" type="Node" parent="." unique_id=1072554591]
+script = ExtResource("sfx_script")
+
+[node name="PauseMenu" parent="." unique_id=1743787904 instance=ExtResource("pause")]
+
+[node name="Shop" parent="." unique_id=33467933 instance=ExtResource("shop")]

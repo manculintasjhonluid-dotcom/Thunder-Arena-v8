@@ -1,0 +1,426 @@
+[gd_scene format=3 uid="uid://cplijongkdkfm"]
+
+[ext_resource type="Texture2D" uid="uid://sbbsr730caf4" path="res://assets/backgrounds/menu_bg.png" id="bg"]
+[ext_resource type="PackedScene" path="res://scenes/dialogue_box.tscn" id="dialogue"]
+[ext_resource type="FontFile" uid="uid://djmvvgfggngd0" path="res://assets/fonts/Cardo-Bold.ttf" id="font"]
+[ext_resource type="PackedScene" path="res://scenes/npc_green.tscn" id="npc_green"]
+[ext_resource type="Script" uid="uid://binh3j1xxrnbv" path="res://scripts/menu.gd" id="script"]
+[ext_resource type="Script" uid="uid://c0qjpe6gent0t" path="res://scripts/sfx.gd" id="sfx_script"]
+
+[sub_resource type="StyleBoxFlat" id="sb_normal"]
+content_margin_top = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0.03, 0.03, 0.03, 0.88)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.55, 0.55, 0.55, 1)
+
+[sub_resource type="StyleBoxFlat" id="sb_focus"]
+content_margin_top = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0.08, 0.08, 0.05, 0.92)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 0.9, 0.2, 1)
+
+[sub_resource type="StyleBoxFlat" id="sb_disabled"]
+content_margin_top = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0.03, 0.03, 0.03, 0.6)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.3, 0.3, 0.3, 1)
+
+[sub_resource type="StyleBoxFlat" id="sb_options"]
+bg_color = Color(0.04, 0.04, 0.05, 0.93)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.6, 0.6, 0.6, 1)
+
+[node name="MainMenu" type="Control" unique_id=1705916820]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 1152.0
+offset_bottom = 648.0
+script = ExtResource("script")
+
+[node name="Background" type="TextureRect" parent="." unique_id=79487825]
+layout_mode = 0
+offset_right = 1152.0
+offset_bottom = 648.0
+texture = ExtResource("bg")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="TopLine" type="ColorRect" parent="." unique_id=1480463809]
+layout_mode = 0
+offset_left = 306.0
+offset_top = 28.0
+offset_right = 846.0
+offset_bottom = 33.0
+
+[node name="Title" type="Label" parent="." unique_id=1237495910]
+layout_mode = 0
+offset_left = 286.0
+offset_top = 34.0
+offset_right = 866.0
+offset_bottom = 244.0
+theme_override_colors/font_color = Color(0.96, 0.96, 0.96, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.8)
+theme_override_constants/line_spacing = -10
+theme_override_constants/shadow_offset_x = 4
+theme_override_constants/shadow_offset_y = 4
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 80
+text = "THUNDER
+ARENA"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="BottomLine" type="ColorRect" parent="." unique_id=1058416266]
+layout_mode = 0
+offset_left = 306.0
+offset_top = 248.0
+offset_right = 846.0
+offset_bottom = 253.0
+
+[node name="Buttons" type="VBoxContainer" parent="." unique_id=1611445570]
+layout_mode = 0
+offset_left = 366.0
+offset_top = 268.0
+offset_right = 786.0
+offset_bottom = 600.0
+theme_override_constants/separation = 6
+
+[node name="ContinueButton" type="Button" parent="Buttons" unique_id=842230134]
+custom_minimum_size = Vector2(420, 36)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_focus_color = Color(1, 0.9, 0.2, 1)
+theme_override_colors/font_pressed_color = Color(1, 0.9, 0.2, 1)
+theme_override_colors/font_hover_color = Color(1, 0.9, 0.2, 1)
+theme_override_colors/font_disabled_color = Color(0.45, 0.45, 0.45, 1)
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = SubResource("sb_normal")
+theme_override_styles/pressed = SubResource("sb_focus")
+theme_override_styles/hover = SubResource("sb_focus")
+theme_override_styles/disabled = SubResource("sb_disabled")
+theme_override_styles/focus = SubResource("sb_focus")
+text = "CONTINUE"
+
+[node name="NewGameButton" type="Button" parent="Buttons" unique_id=835708480]
+custom_minimum_size = Vector2(420, 36)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_focus_color = Color(1, 0.9, 0.2, 1)
+theme_override_colors/font_pressed_color = Color(1, 0.9, 0.2, 1)
+theme_override_colors/font_hover_color = Color(1, 0.9, 0.2, 1)
+theme_override_colors/font_disabled_color = Color(0.45, 0.45, 0.45, 1)
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = SubResource("sb_normal")
+theme_override_styles/pressed = SubResource("sb_focus")
+theme_override_styles/hover = SubResource("sb_focus")
+theme_override_styles/disabled = SubResource("sb_disabled")
+theme_override_styles/focus = SubResource("sb_focus")
+text = "NEW GAME"
+
+[node name="LevelSelectButton" type="Button" parent="Buttons" unique_id=1899325535]
+custom_minimum_size = Vector2(420, 36)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_focus_color = Color(1, 0.9, 0.2, 1)
+theme_override_colors/font_pressed_color = Color(1, 0.9, 0.2, 1)
+theme_override_colors/font_hover_color = Color(1, 0.9, 0.2, 1)
+theme_override_colors/font_disabled_color = Color(0.45, 0.45, 0.45, 1)
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = SubResource("sb_normal")
+theme_override_styles/pressed = SubResource("sb_focus")
+theme_override_styles/hover = SubResource("sb_focus")
+theme_override_styles/disabled = SubResource("sb_disabled")
+theme_override_styles/focus = SubResource("sb_focus")
+text = "LEVEL SELECT"
+
+[node name="EndlessButton" type="Button" parent="Buttons" unique_id=1458235465]
+custom_minimum_size = Vector2(420, 36)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_focus_color = Color(1, 0.9, 0.2, 1)
+theme_override_colors/font_pressed_color = Color(1, 0.9, 0.2, 1)
+theme_override_colors/font_hover_color = Color(1, 0.9, 0.2, 1)
+theme_override_colors/font_disabled_color = Color(0.45, 0.45, 0.45, 1)
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = SubResource("sb_normal")
+theme_override_styles/pressed = SubResource("sb_focus")
+theme_override_styles/hover = SubResource("sb_focus")
+theme_override_styles/disabled = SubResource("sb_disabled")
+theme_override_styles/focus = SubResource("sb_focus")
+text = "ENDLESS MODE"
+
+[node name="StoryButton" type="Button" parent="Buttons" unique_id=720344228]
+custom_minimum_size = Vector2(420, 36)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_focus_color = Color(1, 0.9, 0.2, 1)
+theme_override_colors/font_pressed_color = Color(1, 0.9, 0.2, 1)
+theme_override_colors/font_hover_color = Color(1, 0.9, 0.2, 1)
+theme_override_colors/font_disabled_color = Color(0.45, 0.45, 0.45, 1)
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = SubResource("sb_normal")
+theme_override_styles/pressed = SubResource("sb_focus")
+theme_override_styles/hover = SubResource("sb_focus")
+theme_override_styles/disabled = SubResource("sb_disabled")
+theme_override_styles/focus = SubResource("sb_focus")
+text = "STORY"
+
+[node name="HowToPlayButton" type="Button" parent="Buttons" unique_id=1613665259]
+custom_minimum_size = Vector2(420, 36)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_focus_color = Color(1, 0.9, 0.2, 1)
+theme_override_colors/font_pressed_color = Color(1, 0.9, 0.2, 1)
+theme_override_colors/font_hover_color = Color(1, 0.9, 0.2, 1)
+theme_override_colors/font_disabled_color = Color(0.45, 0.45, 0.45, 1)
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = SubResource("sb_normal")
+theme_override_styles/pressed = SubResource("sb_focus")
+theme_override_styles/hover = SubResource("sb_focus")
+theme_override_styles/disabled = SubResource("sb_disabled")
+theme_override_styles/focus = SubResource("sb_focus")
+text = "HOW TO PLAY"
+
+[node name="OptionsButton" type="Button" parent="Buttons" unique_id=669285327]
+custom_minimum_size = Vector2(420, 36)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_focus_color = Color(1, 0.9, 0.2, 1)
+theme_override_colors/font_pressed_color = Color(1, 0.9, 0.2, 1)
+theme_override_colors/font_hover_color = Color(1, 0.9, 0.2, 1)
+theme_override_colors/font_disabled_color = Color(0.45, 0.45, 0.45, 1)
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = SubResource("sb_normal")
+theme_override_styles/pressed = SubResource("sb_focus")
+theme_override_styles/hover = SubResource("sb_focus")
+theme_override_styles/disabled = SubResource("sb_disabled")
+theme_override_styles/focus = SubResource("sb_focus")
+text = "OPTIONS"
+
+[node name="QuitButton" type="Button" parent="Buttons" unique_id=372524320]
+custom_minimum_size = Vector2(420, 36)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_focus_color = Color(1, 0.9, 0.2, 1)
+theme_override_colors/font_pressed_color = Color(1, 0.9, 0.2, 1)
+theme_override_colors/font_hover_color = Color(1, 0.9, 0.2, 1)
+theme_override_colors/font_disabled_color = Color(0.45, 0.45, 0.45, 1)
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = SubResource("sb_normal")
+theme_override_styles/pressed = SubResource("sb_focus")
+theme_override_styles/hover = SubResource("sb_focus")
+theme_override_styles/disabled = SubResource("sb_disabled")
+theme_override_styles/focus = SubResource("sb_focus")
+text = "QUIT GAME"
+
+[node name="Guide" parent="." unique_id=1866691745 instance=ExtResource("npc_green")]
+z_index = 0
+position = Vector2(190, 610)
+
+[node name="OptionsPanel" type="Panel" parent="." unique_id=1173386637]
+layout_mode = 0
+offset_left = 366.0
+offset_top = 330.0
+offset_right = 786.0
+offset_bottom = 560.0
+theme_override_styles/panel = SubResource("sb_options")
+
+[node name="Heading" type="Label" parent="OptionsPanel" unique_id=470796174]
+layout_mode = 0
+offset_top = 14.0
+offset_right = 420.0
+offset_bottom = 50.0
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 28
+text = "OPTIONS"
+horizontal_alignment = 1
+
+[node name="FullscreenCheck" type="CheckButton" parent="OptionsPanel" unique_id=14981411]
+layout_mode = 0
+offset_left = 40.0
+offset_top = 66.0
+offset_right = 380.0
+offset_bottom = 106.0
+text = "Fullscreen"
+
+[node name="VolumeLabel" type="Label" parent="OptionsPanel" unique_id=1237337024]
+layout_mode = 0
+offset_left = 52.0
+offset_top = 118.0
+offset_right = 380.0
+offset_bottom = 144.0
+text = "Volume"
+
+[node name="VolumeSlider" type="HSlider" parent="OptionsPanel" unique_id=995172671]
+layout_mode = 0
+offset_left = 52.0
+offset_top = 148.0
+offset_right = 368.0
+offset_bottom = 168.0
+max_value = 1.0
+step = 0.05
+value = 1.0
+
+[node name="BackButton" type="Button" parent="OptionsPanel" unique_id=615992847]
+layout_mode = 0
+offset_left = 110.0
+offset_top = 182.0
+offset_right = 310.0
+offset_bottom = 218.0
+text = "BACK"
+
+[node name="LevelPanel" type="Panel" parent="." unique_id=960449873]
+layout_mode = 0
+offset_left = 366.0
+offset_top = 262.0
+offset_right = 786.0
+offset_bottom = 612.0
+theme_override_styles/panel = SubResource("sb_options")
+
+[node name="Heading" type="Label" parent="LevelPanel" unique_id=2008920220]
+layout_mode = 0
+offset_top = 10.0
+offset_right = 420.0
+offset_bottom = 46.0
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 28
+text = "LEVEL SELECT"
+horizontal_alignment = 1
+
+[node name="Level0" type="Button" parent="LevelPanel" unique_id=822162174]
+layout_mode = 0
+offset_left = 30.0
+offset_top = 54.0
+offset_right = 390.0
+offset_bottom = 94.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_focus_color = Color(1, 0.9, 0.2, 1)
+theme_override_colors/font_hover_color = Color(1, 0.9, 0.2, 1)
+theme_override_colors/font_disabled_color = Color(0.45, 0.45, 0.45, 1)
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = SubResource("sb_normal")
+theme_override_styles/pressed = SubResource("sb_focus")
+theme_override_styles/hover = SubResource("sb_focus")
+theme_override_styles/disabled = SubResource("sb_disabled")
+theme_override_styles/focus = SubResource("sb_focus")
+text = "Level"
+
+[node name="Level1" type="Button" parent="LevelPanel" unique_id=1533477718]
+layout_mode = 0
+offset_left = 30.0
+offset_top = 100.0
+offset_right = 390.0
+offset_bottom = 140.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_focus_color = Color(1, 0.9, 0.2, 1)
+theme_override_colors/font_hover_color = Color(1, 0.9, 0.2, 1)
+theme_override_colors/font_disabled_color = Color(0.45, 0.45, 0.45, 1)
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = SubResource("sb_normal")
+theme_override_styles/pressed = SubResource("sb_focus")
+theme_override_styles/hover = SubResource("sb_focus")
+theme_override_styles/disabled = SubResource("sb_disabled")
+theme_override_styles/focus = SubResource("sb_focus")
+text = "Level"
+
+[node name="Level2" type="Button" parent="LevelPanel" unique_id=1993433033]
+layout_mode = 0
+offset_left = 30.0
+offset_top = 146.0
+offset_right = 390.0
+offset_bottom = 186.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_focus_color = Color(1, 0.9, 0.2, 1)
+theme_override_colors/font_hover_color = Color(1, 0.9, 0.2, 1)
+theme_override_colors/font_disabled_color = Color(0.45, 0.45, 0.45, 1)
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = SubResource("sb_normal")
+theme_override_styles/pressed = SubResource("sb_focus")
+theme_override_styles/hover = SubResource("sb_focus")
+theme_override_styles/disabled = SubResource("sb_disabled")
+theme_override_styles/focus = SubResource("sb_focus")
+text = "Level"
+
+[node name="Level3" type="Button" parent="LevelPanel" unique_id=1085264526]
+layout_mode = 0
+offset_left = 30.0
+offset_top = 192.0
+offset_right = 390.0
+offset_bottom = 232.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_focus_color = Color(1, 0.9, 0.2, 1)
+theme_override_colors/font_hover_color = Color(1, 0.9, 0.2, 1)
+theme_override_colors/font_disabled_color = Color(0.45, 0.45, 0.45, 1)
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = SubResource("sb_normal")
+theme_override_styles/pressed = SubResource("sb_focus")
+theme_override_styles/hover = SubResource("sb_focus")
+theme_override_styles/disabled = SubResource("sb_disabled")
+theme_override_styles/focus = SubResource("sb_focus")
+text = "Level"
+
+[node name="Level4" type="Button" parent="LevelPanel" unique_id=1456299119]
+layout_mode = 0
+offset_left = 30.0
+offset_top = 238.0
+offset_right = 390.0
+offset_bottom = 278.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_focus_color = Color(1, 0.9, 0.2, 1)
+theme_override_colors/font_hover_color = Color(1, 0.9, 0.2, 1)
+theme_override_colors/font_disabled_color = Color(0.45, 0.45, 0.45, 1)
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = SubResource("sb_normal")
+theme_override_styles/pressed = SubResource("sb_focus")
+theme_override_styles/hover = SubResource("sb_focus")
+theme_override_styles/disabled = SubResource("sb_disabled")
+theme_override_styles/focus = SubResource("sb_focus")
+text = "Level"
+
+[node name="LevelBackButton" type="Button" parent="LevelPanel" unique_id=53965985]
+layout_mode = 0
+offset_left = 110.0
+offset_top = 294.0
+offset_right = 310.0
+offset_bottom = 332.0
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 20
+text = "BACK"
+
+[node name="Dialogue" parent="." unique_id=295188278 instance=ExtResource("dialogue")]
+layout_mode = 0
+
+[node name="TipTimer" type="Timer" parent="." unique_id=903707609]
+wait_time = 6.0
+autostart = true
+
+[node name="Sfx" type="Node" parent="." unique_id=351336721]
+script = ExtResource("sfx_script")
